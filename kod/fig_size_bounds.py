@@ -8,7 +8,7 @@ N = 80, stretched grid as in its sweep (c)); refined lower bound of the square,
 mu + kappa - kappa^2/(2 kappa + gamma lambda_1), lambda_1 = 2 pi^2 / a^2; large-size negative-slip laws
 mu_app/(mu + kappa/2) ~ 1 + c/D_h (square, circle) and 1 + 1.5 c/D_h (slit), c = 4 kappa/[(mu+kappa) lambda].
 Output: sekil/fig2_size_bounds.pdf/.png and fig2_size_bounds_output.txt
-Eq. (19) (tube, square) and Eq. (20) (slit) have separate legend entries.
+Eq. (22) (tube, square) and Eq. (23) (slit) have separate legend entries.
 """
 import os
 import numpy as np
@@ -53,8 +53,8 @@ ax.semilogx(x, tube, "k--", label="tube")
 ax.semilogx(xs, sq, "ks", ms=4, mfc="w", label="square (2D)")
 ax.semilogx(x, low, ":", color="0.4", label="square, lower bound")
 m = x > 3
-ax.semilogx(x[m], asq[m], "-.", color="0.45", lw=0.9, label="tube, square: Eq. (19)")
-ax.semilogx(x[m], asl[m], ls=(0, (6, 1.8, 1, 1.8, 1, 1.8)), color="0.45", lw=0.9, label="slit: Eq. (20)")
+ax.semilogx(x[m], asq[m], "-.", color="0.45", lw=0.9, label="tube, square: Eq. (22)")
+ax.semilogx(x[m], asl[m], ls=(0, (6, 1.8, 1, 1.8, 1, 1.8)), color="0.45", lw=0.9, label="slit: Eq. (23)")
 ax.axhline(1.0, color="k", lw=0.6)
 ax.axhline(0.0, color="k", lw=0.6)
 ax.set_ylim(-0.05, 1.12)

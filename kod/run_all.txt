@@ -56,3 +56,14 @@ bound_md_uncertainty.py
 check_tube_bc2_n_data_radii.py
 check_prediction_293_vs_299.py
 check_churaev_layer_slip.py
+# Checks added for the revised version (all passive walls, variable coefficients, wall layer, reading and size errors, electroviscous estimate, slip lengths, second water model, supplementary test cases)
+check_passive_wall_comparison.py
+check_variable_coefficient_bound.py  after: check_passive_wall_comparison.py
+wall_layer_requirement.py  after: data_public_table.py
+check_reading_error_threshold.py  after: data_public_table.py
+measurement_error_to_bound.py  after: data_public_table.py
+electroviscous_estimate.py  after: data_public_table.py
+equivalent_slip_bc3_bc4.py
+bound_other_water_models.py  after: data_public_table.py
+check_square_uniform_grid.py
+check_tube_worked_example.py

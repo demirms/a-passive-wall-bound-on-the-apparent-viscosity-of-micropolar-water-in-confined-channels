@@ -46,12 +46,12 @@ R035  Li_2012        square channel (w~d)   Dh (    393.0  1.763 0.1712 none (wa
 R036  Li_2012        square channel (w~d)   Dh (    491.0  1.888  0.144 none (water     nan    YES
 R037  Li_2012        square channel (w~d)   Dh (    838.0  1.120  0.072 none (water     nan     no
 R038  Li_2012        square channel (w~d)   Dh (   1112.0  0.855 0.0384 none (water     nan     no
-R039  Li_2012        square channel (w~d)   Dh (   1530.0  0.976 0.0336 none (water     nan     no
+R039  Li_2012        square channel (w~d)   Dh (   1530.0  0.969 0.03687 none (water     nan     no
 R040  Li_2012        plate channel (w=20 um D (d     25.0  1.117  0.104 none (water   1.064     no
 R041  Li_2012        plate channel (w=20 um D (d     50.0  1.043 0.0368 none (water   1.034     no
 R042  Li_2012        plate channel (w=20 um D (d    100.0  0.970 0.0576 none (water   1.018     no
 R043  Li_2012        plate channel (w=20 um D (d    189.0  0.963  0.032 none (water   1.009     no
-R044  Li_2012        plate channel (w=20 um D (d    415.0  0.938 0.0384 none (water   1.004     no
+R044  Li_2012        plate channel (w=20 um D (d    415.0  0.952 0.04147 none (water   1.004     no
 R045  Haneveld_2008  slit (rectangular, w=2 h0 (      5.0  2.500    0.4 none (DI wat  1.153    YES
 R046  Haneveld_2008  slit (rectangular, w=2 h0 (     10.5  1.320   0.11 none (DI wat  1.119    YES
 R047  Haneveld_2008  slit (rectangular, w=2 h0 (     22.4  1.114   0.05 none (DI wat  1.070     no

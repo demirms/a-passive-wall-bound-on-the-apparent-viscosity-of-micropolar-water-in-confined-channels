@@ -1,0 +1,18 @@
+(A) symbolic residuals, coefficients functions of (x, y)
+  Phi(f) - form(f,f)                                             0
+  form symmetric                                                 0
+  u*(momentum) + phi.(spin) = div(flux) + G u - form(f,g)        0
+(B) slit, constant coefficients, BC1: finite elements (extrapolated, 2000/4000 elements) against Eq. (17)
+  (mu, kappa, gamma, H) = (1.0, 1.0, 1.0, 2.0): 1.943272462  1.943272462  relative difference 8.3e-12
+  (mu, kappa, gamma, H) = (1.0, 1.0, 1.0, 20.0): 1.589382490  1.589382490  relative difference 3.4e-13
+  (mu, kappa, gamma, H) = (0.53, 0.34, 2.1, 53.0): 0.729268620  0.729268620  relative difference 7.1e-12
+  (mu, kappa, gamma, H) = (-0.2, 1.0, 0.5, 5.0): 0.512873871  0.512873871  relative difference 1.8e-11
+(C) slit with variable mu, kappa, gamma
+  400 cases (100 layered, 100 smooth profiles; two passive walls each), violations 0 (tolerance on the outer bounds 1e-5)
+(D) square with variable alpha, beta, gamma, mu, kappa
+  60 cases (30 wall-distance, 30 random cell profiles), violations 0, largest identity residual 1.7e-13
+(E) zero-trace fields, gamma = 1, alpha = -beta (so alpha + beta + gamma = 1 > 0): lowest eigenvalue of int Phi_g / int |grad nu|^2
+  beta = 5 constant                      1.000000
+  beta = 5 sign(sin 2 pi x sin 2 pi y)   -3.892498
+  constant beta: the beta term integrates to zero together with alpha; variable beta: it does not, and the energy can be negative
+RESULT: PASS

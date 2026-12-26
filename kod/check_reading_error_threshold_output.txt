@@ -1,0 +1,44 @@
+water rows 89; above the 299 K bound 1.242857: 24 (figure-read 18, text or table 6); median enhancement of rows > 1: 0.140
+
+1. Threshold reading error = measured - bound, for every row above the bound
+   'conservative': measured - stated uncertainty - 2 x 0.03 compared with bound + 2 SE = 1.353
+   id    source          size nm origin    meas    unc thresh  /0.03   /unc  cons. passes
+   R049  Tas_2004           52.6 figure   1.265  0.110  0.022    0.7    0.2  1.095     no
+   R019  Churaev_1970       48.0 figure   1.310  0.015  0.067    2.2    4.5  1.235     no
+   R077  Kazoe_2022        234.0 text     1.312  0.067  0.069    nan    1.0  1.185     no
+   R046  Haneveld_2008      10.5 text     1.320  0.110  0.077    nan    0.7  1.150     no
+   R018  Churaev_1970       48.0 figure   1.327  0.015  0.084    2.8    5.6  1.252     no
+   R003  Churaev_1970       41.2 figure   1.339  0.015  0.096    3.2    6.4  1.264     no
+   R002  Churaev_1970       59.8 figure   1.361  0.015  0.118    3.9    7.9  1.286     no
+   R023  Churaev_1970       48.0 figure   1.382  0.015  0.139    4.6    9.3  1.307     no
+   R017  Churaev_1970       48.0 figure   1.392  0.015  0.149    5.0    9.9  1.317     no
+   R001  Churaev_1970       53.0 figure   1.407  0.015  0.164    5.5   10.9  1.332     no
+   R022  Churaev_1970       48.0 figure   1.414  0.015  0.171    5.7   11.4  1.339     no
+   R024  Churaev_1970       48.0 figure   1.416  0.015  0.173    5.8   11.5  1.341     no
+   R025  Churaev_1970       48.0 figure   1.444  0.015  0.201    6.7   13.4  1.369    yes
+   R016  Churaev_1970       48.0 figure   1.475  0.015  0.232    7.7   15.5  1.400    yes
+   R015  Churaev_1970       48.0 figure   1.478  0.015  0.235    7.8   15.7  1.403    yes
+   R035  Li_2012           393.0 figure   1.763  0.171  0.520   17.3    3.0  1.532    yes
+   R036  Li_2012           491.0 figure   1.888  0.144  0.645   21.5    4.5  1.684    yes
+   R034  Li_2012           200.0 figure   2.471  0.205  1.228   40.9    6.0  2.206    yes
+   R045  Haneveld_2008       5.0 text     2.500  0.400  1.257    nan    3.1  2.040    yes
+   R073  Kazoe_2022        394.0 text     2.804  0.213  1.561    nan    7.3  2.531    yes
+   R076  Kazoe_2022        190.0 text     3.443  0.572  2.200    nan    3.8  2.811    yes
+   R072  Kazoe_2022        190.0 text     3.600  0.606  2.357    nan    3.9  2.934    yes
+   R080  Kazoe_2023         73.0 figure   4.736  0.523  3.493  116.4    6.7  4.153    yes
+   R081  Kazoe_2023        119.0 figure   5.549  0.492  4.306  143.5    8.8  4.997    yes
+   ('/0.03' is nan where the value is not read from a figure.)
+   conservative test passed: 12 of 24; squares 7 of 7 (lowest 1.532); narrow tubes 0 of 3 (lowest 1.264, highest 1.332); above the bound 1.243 itself: 20 of 24, narrow tubes 3 of 3
+
+2. All readings shifted down by delta (rows above the bound, of 24)
+    delta  figure rows shifted  all rows shifted  squares  tubes
+    0.010                   24                24        7      3
+    0.032                   23                23        7      3
+    0.050                   23                23        7      3
+    0.100                   20                18        7      2
+
+3. Random independent errors, 100000 samples, seed 1: rows above the bound (of 89)
+   normal, sd 0.03 on figure-read rows only: count median 25, 95 % range 23-27, min 22, max 30; of the 24, median 24 stay, min 21
+      fraction of samples with all 7 squares above: 1.00000; all 3 narrow tubes above: 0.99929
+   normal, sd = stated uncertainty, all rows: count median 27, 95 % range 24-31, min 21, max 36; of the 24, median 23 stay, min 20
+      fraction of samples with all 7 squares above: 0.99875; all 3 narrow tubes above: 1.00000

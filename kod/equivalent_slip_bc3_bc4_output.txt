@@ -1,0 +1,30 @@
+1. Tube, symbolic: (mu + kappa/2)/mu_app = 1 + c1 eps + c2 eps^2, eps = 1/(lam R); b lam = c1/4
+   BC1: c1 = -2*kappa/(kappa + mu);   c2 = 3*kappa/(kappa + mu)
+   BC3: c1 = -2*kappa/((L + 1)*(kappa + mu));   c2 = kappa*(2*L**2*beta_over_gamma - 2*L**2 + 3)/((L + 1)**2*(kappa + mu))
+   BC4: c1 = 0;   c2 = 2*kappa*(beta_over_gamma - 1)/(kappa + mu)
+   b_BC1 lam = -kappa/(2 (mu + kappa)) (Eq. 18); b_BC3 = b_BC1/(1 + lam l_s), independent of beta (same as the slit, S4);
+   b_BC4 = 0 at first order; its c2 carries the factor (1 - beta/gamma) and vanishes for beta = gamma.
+
+2. Water, first-order equivalent slip length (nm), slit and tube alike
+   T (K) 1/lam nm     BC1  BC3 0.1   BC3 1  BC3 10  BC4
+     284    2.286  -0.357   -0.324  -0.178  -0.032    0
+     289    2.187  -0.372   -0.338  -0.186  -0.034    0
+     293    2.163  -0.395   -0.359  -0.198  -0.036    0
+     299    1.959  -0.383   -0.348  -0.191  -0.035    0
+
+3. Exact equivalent slip length of the finite channel, b = R (inv - 1)/4 (tube), h (inv - 1)/3 (slit);
+   deviation from the first-order value in nm, largest |deviation| over 284, 289, 293, 299 K (tube: over beta/gamma = -0.5, 0, 0.5)
+   geom  wall            q=20      q=50     q=100     q=200     q=400
+   tube  BC1          0.02926   0.01180   0.00592   0.00296   0.00148
+   tube  BC3 L=0.1    0.02428   0.00975   0.00488   0.00244   0.00122
+   tube  BC3 L=1      0.00534   0.00204   0.00100   0.00050   0.00025
+   tube  BC3 L=10     0.02225   0.00938   0.00477   0.00241   0.00121
+   tube  BC4          0.02743   0.01151   0.00584   0.00294   0.00148
+         BC4 ratio of successive deviations (q doubled from 50): 0.508 0.504 0.502 (-> 0.5: b_eff ~ 1/q, i.e. the correction of mu_app is of order q^-2)
+   slit  BC1          0.01977   0.00791   0.00395   0.00198   0.00099
+   slit  BC3 L=0.1    0.01627   0.00648   0.00324   0.00162   0.00081
+   slit  BC3 L=1      0.00049   0.00008   0.00002   0.00000   0.00000
+   slit  BC3 L=10     0.01528   0.00633   0.00320   0.00161   0.00081
+   slit  BC4          0.01878   0.00775   0.00391   0.00197   0.00099
+         BC4 ratio of successive deviations (q doubled from 50): 0.505 0.503 0.501 (-> 0.5: b_eff ~ 1/q, i.e. the correction of mu_app is of order q^-2)
+   q = lam R (tube) or lam h (slit); q = 20 is a radius or half-gap of 39-46 nm for water.

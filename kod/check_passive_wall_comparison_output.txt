@@ -1,0 +1,48 @@
+(A) symbolic residuals (constant coefficients)
+  Phi(f) - form(f,f)                                             0
+  form symmetric                                                 0
+  u*(momentum) + phi.(spin) = div(flux) + G u - form(f,g)        0
+  Eq. (3)                                                        0
+  Eq. (4), component 1                                           0
+  Eq. (4), component 2                                           0
+  spin-gradient form minus its three squares                      0
+  polarization identities                                         0 0
+  curl of the in-plane momentum + kappa Lap(nu_z)                 0
+  => Lap(nu_z) = 0, and gamma Lap(nu_z) = 2 kappa nu_z gives nu_z = 0 for any wall condition
+(B) tube
+  300 coefficient sets, four wall laws: passive solutions 952, active 242 (outside [Q1,Q4]: 242)
+  violations (ordering, outer bounds, active supply Pi >= G(Q1-Q)): 0; largest energy residual 3.5e-13
+  BC1 value against the closed form (13): largest relative difference 7.1e-15
+(C) finite elements
+  BC1 square, lambda a = 10, kappa/mu = 1: mu_app N=40 1.745480, N=80 1.745005, extrapolated 1.744846; Table 2 gives mu_R = 1.744846
+  BC2 on the unit square (mesh convergence)
+   mu kappa alpha beta gamma | n | N | Q1 | Q | Q4 | Pi/(GQ) | in [Q1,Q4]
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.1 | 24 | 0.019769 | 0.020341 | 0.022249 | -0.0209 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.1 | 48 | 0.019819 | 0.020390 | 0.022301 | -0.0208 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.1 | 96 | 0.019832 | 0.020401 | 0.022314 | -0.0208 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.25 | 24 | 0.019769 | 0.021317 | 0.022249 | -0.0222 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.25 | 48 | 0.019819 | 0.021364 | 0.022301 | -0.0221 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.25 | 96 | 0.019832 | 0.021376 | 0.022314 | -0.0221 | True
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.5 | 24 | 0.019769 | 0.023354 | 0.022249 | +0.0936 | False
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.5 | 48 | 0.019819 | 0.023410 | 0.022301 | +0.0944 | False
+   (1.0, 1.0, 0.0, 0.0, 0.02) | 0.5 | 96 | 0.019832 | 0.023425 | 0.022314 | +0.0947 | False
+   (1.0, 1.0, 0.0, 0.0, 0.02) | -0.1 | 24 | 0.019769 | 0.019249 | 0.022249 | +0.0333 | False
+   (1.0, 1.0, 0.0, 0.0, 0.02) | -0.1 | 48 | 0.019819 | 0.019303 | 0.022301 | +0.0330 | False
+   (1.0, 1.0, 0.0, 0.0, 0.02) | -0.1 | 96 | 0.019832 | 0.019316 | 0.022314 | +0.0329 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.1 | 24 | 0.062969 | 0.067717 | 0.091804 | -0.0577 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.1 | 48 | 0.063228 | 0.067922 | 0.092118 | -0.0570 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.1 | 96 | 0.063293 | 0.067971 | 0.092197 | -0.0568 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.25 | 24 | 0.062969 | 0.077950 | 0.091804 | -0.0845 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.25 | 48 | 0.063228 | 0.078093 | 0.092118 | -0.0845 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.25 | 96 | 0.063293 | 0.078123 | 0.092197 | -0.0844 | True
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.5 | 24 | 0.062969 | 0.116313 | 0.091804 | +0.4619 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.5 | 48 | 0.063228 | 0.116915 | 0.092118 | +0.4700 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | 0.5 | 96 | 0.063293 | 0.117085 | 0.092197 | +0.4729 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | -0.1 | 24 | 0.062969 | 0.059249 | 0.091804 | +0.0715 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | -0.1 | 48 | 0.063228 | 0.059562 | 0.092118 | +0.0700 | False
+   (-0.2, 1.0, 0.003, -0.007, 0.02) | -0.1 | 96 | 0.063293 | 0.059643 | 0.092197 | +0.0695 | False
+  random passive walls (local and nonlocal with skew part, cubic) on square and L section: 180 solutions
+  all finite-element solutions with Pi <= 0: 192; violations of the ordering or of the outer bounds: 0
+  largest residual of the three energy identities, relative to G Q4: 2.5e-14
+  passive slip + passive spin wall: 60 cases, violations of Q >= Q1 or of G(Q-Q1) = E[f-f1] - Pi_tot: 0
+RESULT: PASS

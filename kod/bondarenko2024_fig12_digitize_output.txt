@@ -128,7 +128,7 @@ image: literatur/Bondarenko_2024_figures/fig12_water_screenshot.jpg, size 1568x7
      Li [6] plate H 25-415        H =   50.0 nm measured 1.043 | E15: 1.564  E25: 1.613  H115: 4.390  H125: 4.878  H215: 3.092  H225: 3.251
      Li [6] plate H 25-415        H =  100.0 nm measured 0.970 | E15: 1.365  E25: 1.436  H115: 2.700  H125: 3.204  H215: 2.286  H225: 2.555
      Li [6] plate H 25-415        H =  189.0 nm measured 0.963 | E15: 1.204  E25: 1.256  H115: 1.758  H125: 2.017  H215: 1.648  H225: 1.838
-     Li [6] plate H 25-415        H =  415.0 nm measured 0.938 | E15: 1.093  E25: 1.118  H115: 1.292  H125: 1.382  H215: 1.263  H225: 1.341
+     Li [6] plate H 25-415        H =  415.0 nm measured 0.952 | E15: 1.093  E25: 1.118  H115: 1.292  H125: 1.382  H215: 1.263  H225: 1.341
      Kazoe [4] plate H 234        H =  234.0 nm measured 1.312 | E15: 1.165  E25: 1.209  H115: 1.579  H125: 1.774  H215: 1.506  H225: 1.658
      Kazoe [4] plate H 417-745    H =  417.0 nm measured 0.897 | E15: 1.092  E25: 1.117  H115: 1.290  H125: 1.380  H215: 1.262  H225: 1.339
      Kazoe [4] plate H 417-745    H =  745.0 nm measured 1.099 | E15: 1.052  E25: 1.065  H115: 1.152  H125: 1.196  H215: 1.139  H225: 1.178
@@ -141,7 +141,7 @@ image: literatur/Bondarenko_2024_figures/fig12_water_screenshot.jpg, size 1568x7
      D_h =   393 nm measured 1.763 | E15: 1.128 (N80 1.128) E25: 1.161 (N80 1.161) H115: 1.423 (N80 1.428) H125: 1.554 (N80 1.559) H215: 1.373 (N80 1.376) H225: 1.480 (N80 1.482)
      D_h =   394 nm measured 2.804 | E15: 1.127 (N80 1.128) E25: 1.160 (N80 1.161) H115: 1.422 (N80 1.427) H125: 1.552 (N80 1.557) H215: 1.372 (N80 1.375) H225: 1.479 (N80 1.481)
      D_h =   491 nm measured 1.888 | E15: 1.103 (N80 1.103) E25: 1.130 (N80 1.130) H115: 1.328 (N80 1.333) H125: 1.427 (N80 1.432) H215: 1.293 (N80 1.295) H225: 1.376 (N80 1.378)
-   [square FD time 224 s]
+   [square FD time 215 s]
 
 6. Summary against the paper's ranges
    E   15 C: bound 1.733; 1/lambda 15.0 nm; BC1 tube R = 41-60 nm: 1.386-1.496 (measured 1.339-1.407); squares measured 1.76-5.55 for D_h 73-491 nm

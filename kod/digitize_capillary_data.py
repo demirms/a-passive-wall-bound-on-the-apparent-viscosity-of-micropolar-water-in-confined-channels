@@ -116,6 +116,19 @@ for (D, y, yt, yb) in pl:
         method="capillary filling under 0-2 MPa external pressure",
         notes="text: 415 nm value 0.826+-0.036e-3 Pa s, 25 nm is 1.2x that; marker-centre read-off of inverted triangles ~+-0.02e-3")
 
+# Li 2012, p. 2450 (text): 0.841 +- 0.032 mPa s at the 1559-nm-wide square channel (Table 1: D_h = 1530 nm) and
+# 0.826 +- 0.036 mPa s at the 415-nm plate. The stated values replace the two figure read-offs.
+for _r in rows:
+    _key = (_r['source_key'], _r['geometry'][:5], _r['size_nm'])
+    _txt = {('Li_2012', 'squar', '1530'): (0.841, 0.032), ('Li_2012', 'plate', '415'): (0.826, 0.036)}.get(_key)
+    if _txt:
+        _r.update(location='text (p.2450)', data_origin='text (authors); size from Table 1',
+                  eta_ratio='%.4g' % (_txt[0] / MU0), eta_ratio_unc='%.4g' % (_txt[1] / MU0), unc_type='authors (text)',
+                  reported_quantity='mu = %.3f +- %.3f x10^-3 Pa s (text)' % _txt)
+        _r['notes'] = ('Value of the text (p.2450); the text names the square channel by its width 1559 nm, D_h = 1530 nm in Table 1'
+                       if _key[1] == 'squar' else 'Value of the text (p.2450), replaces the Fig. 4a read-off')
+assert sum(r['reported_quantity'].endswith('(text)') for r in rows if r['source_key'] == 'Li_2012') == 2
+
 # ------------------------------------------------------------------ Haneveld 2008
 S = "Haneveld_2008"
 H = dict(liquid="water", wall_material="thermal SiO2 spacer / native oxide on Si (bottom) + Borofloat glass (top)",
@@ -160,7 +173,7 @@ for el, grp, mark in [("none (demineralised water 0.7 uS/cm, pH 5.8)", demi, "di
         for (x, y) in pts:
             add(source_key=S, location="Fig. 4 (p.3275), %s" % mark, data_origin="figure read-off (600 dpi crop)",
                 size_nm=tx4(x), size_unc_nm=nom[h], eta_ratio=ty4(y), eta_ratio_unc=0.11,
-                unc_type="authors' error bars ~+-0.11 (text: 24+-11 %, 7+-11 %); read-off itself +-0.01",
+                unc_type="0.11 = total uncertainty of the text (p.3275: 24+-11 %; 0.06-0.16 over heights and height calibration); random-error bars of Fig. 4 are narrower; read-off itself +-0.01",
                 temperature_C="21.5-22.0 +-0.5 (Fig.3 caption)", electrolyte=el,
                 notes="nominal height group %d nm (+-%.0f nm random, +-5%% systematic); size_nm = plotted x read-off "
                       "(horizontal spread of repeated fills in the plot)" % (h, nom[h]), **T)

@@ -246,7 +246,6 @@ m77, u77 = float(r77["eta_ratio"]), float(r77["eta_ratio_unc"])
 P(f"    R077 measured {m77:.3f} +- {u77:.3f}: above the 299 K bound {BOUND299:.4f} by {m77 - BOUND299:.3f} ({(m77 - BOUND299) / u77:.2f} sigma); the lower end {m77 - u77:.3f} is {'above' if m77 - u77 > BOUND299 else 'below'} the bound (299 K); 284 K bound {1 + 0.17 / 0.92:.3f}.")
 P("    Source's interpretation (Kazoe 2022, p. 286): 'The 1.3 times higher water viscosity in the plate nanochannel with D_r = 234 nm ... is in agreement with the results of previous studies; therefore, this increased viscosity is considered to be due to electroviscous effects.'")
 P("    Same paper, same page: for the square 190 nm channel the 10 mM KCl value (3.07e-3 Pa s; text 3.08e-3) is 'almost the same as that of pure water', 'therefore, the electroviscous effect is not a dominant factor' for the square channels.")
-P("    Consequence for the manuscript: the plate point R077 is above the bound only marginally (0.07 above, about one error bar) and its source attributes it to electroviscous effects, which the model excludes; the abstract should not list plate channels among the geometries that exceed the bound.")
 
 with open(os.path.join(HERE, "data_table3_members.csv"), "w", encoding="utf-8", newline="") as f:
     w = csv.writer(f)

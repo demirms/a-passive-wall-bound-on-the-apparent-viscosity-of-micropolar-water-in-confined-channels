@@ -1,0 +1,7 @@
+N =   40   mu_app = 1.746585671
+N =   80   mu_app = 1.745283502
+N =  160   mu_app = 1.744955497
+observed order 1.989
+Richardson, uniform grid   1.744846162
+Richardson, clustered grid 1.744846010
+difference 1.52e-07

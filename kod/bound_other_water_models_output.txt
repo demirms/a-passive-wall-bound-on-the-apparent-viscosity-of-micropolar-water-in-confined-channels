@@ -1,0 +1,61 @@
+R001 cylindrical capillary  ratio 1.407 +- 0.0150  T/C: ~20 (caption: t~20 C)
+R002 cylindrical capillary  ratio 1.361 +- 0.0150  T/C: ~20 (caption: t~20 C)
+R003 cylindrical capillary  ratio 1.339 +- 0.0150  T/C: ~20 (caption: t~20 C)
+R034 square channel (W~D)   ratio 2.471 +- 0.2048  T/C: 26.1 +- 0.6
+R035 square channel (W~D)   ratio 1.763 +- 0.1712  T/C: 26.1 +- 0.6
+R036 square channel (W~D)   ratio 1.888 +- 0.1440  T/C: 26.1 +- 0.6
+R072 square channel (W/D~1) ratio 3.600 +- 0.6056  T/C: not stated in paper
+R073 square channel (W/D~1) ratio 2.804 +- 0.2131  T/C: not stated in paper
+R080 square channel (aspect ratio 1) ratio 4.736 +- 0.5228  T/C: not stated in paper
+R081 square channel (aspect ratio 1) ratio 5.549 +- 0.4920  T/C: not stated in paper
+
+(1) bound, standard error, position of data (z = (data - bound)/sqrt(se_data^2 + se_bound^2))
+TIP4P 298 K, eta0 same source (primary): eta_r/eta0 = 0.4043; bound 1.404 +- 0.104
+    narrow tube, lowest    1.339: data - bound = -0.065; z = -0.62
+    narrow tube, highest   1.407: data - bound = +0.003; z = +0.03
+    square, lowest         1.763: data - bound = +0.359; z = +1.79
+    squares above bound: 7 of 7 ; tubes above bound: 1 of 3
+TIP4P 298 K, eta0 Gonzalez-Abascal (eta0 error not given, set 0): eta_r/eta0 = 0.3846; bound 1.385 +- 0.081
+    narrow tube, lowest    1.339: data - bound = -0.046; z = -0.55
+    narrow tube, highest   1.407: data - bound = +0.022; z = +0.27
+    square, lowest         1.763: data - bound = +0.378; z = +2.00
+    squares above bound: 7 of 7 ; tubes above bound: 1 of 3
+TIP4P 245 K, eta0 same source: eta_r/eta0 = 0.0888; bound 1.089 +- 0.020
+    narrow tube, lowest    1.339: data - bound = +0.250; z = +9.87
+    narrow tube, highest   1.407: data - bound = +0.318; z = +12.55
+    square, lowest         1.763: data - bound = +0.674; z = +3.91
+    squares above bound: 7 of 7 ; tubes above bound: 3 of 3
+SPC/Fw 299 K (reference): eta_r/eta0 = 0.2429; bound 1.243 +- 0.055
+    narrow tube, lowest    1.339: data - bound = +0.096; z = +1.68
+    narrow tube, highest   1.407: data - bound = +0.164; z = +2.87
+    square, lowest         1.763: data - bound = +0.520; z = +2.89
+    squares above bound: 7 of 7 ; tubes above bound: 3 of 3
+
+(2) ratio eta_r/eta0 needed for the bound to reach a value (= value - 1) and factor on each case
+narrow tube, lowest: need 0.339; factor on eta_r: TIP4P 298 K 0.84; TIP4P 298 K 0.88; TIP4P 245 K 3.82; SPC/Fw 299 K (reference) 1.40
+narrow tube, highest: need 0.407; factor on eta_r: TIP4P 298 K 1.01; TIP4P 298 K 1.06; TIP4P 245 K 4.58; SPC/Fw 299 K (reference) 1.68
+square, lowest: need 0.763; factor on eta_r: TIP4P 298 K 1.89; TIP4P 298 K 1.98; TIP4P 245 K 8.59; SPC/Fw 299 K (reference) 3.14
+
+(3) eta_r multiplied by m at fixed eta0: bound, tubes (of 3) and squares (of 7) still above
+TIP4P 298 K, eta0 same source (primary)
+    m=0.5  bound 1.202  tubes above 3  squares above 7
+    m=1    bound 1.404  tubes above 1  squares above 7
+    m=1.5  bound 1.606  tubes above 0  squares above 7
+    m=2    bound 1.809  tubes above 0  squares above 6
+    m=3    bound 2.213  tubes above 0  squares above 5
+    m=4    bound 2.617  tubes above 0  squares above 4
+    m=5    bound 3.021  tubes above 0  squares above 3
+    m=6    bound 3.426  tubes above 0  squares above 3
+    m=8    bound 4.234  tubes above 0  squares above 2
+    m=10   bound 5.043  tubes above 0  squares above 1
+SPC/Fw 299 K (reference)
+    m=0.5  bound 1.121  tubes above 3  squares above 7
+    m=1    bound 1.243  tubes above 3  squares above 7
+    m=1.5  bound 1.364  tubes above 1  squares above 7
+    m=2    bound 1.486  tubes above 0  squares above 7
+    m=3    bound 1.729  tubes above 0  squares above 7
+    m=4    bound 1.971  tubes above 0  squares above 5
+    m=5    bound 2.214  tubes above 0  squares above 5
+    m=6    bound 2.457  tubes above 0  squares above 5
+    m=8    bound 2.943  tubes above 0  squares above 3
+    m=10   bound 3.429  tubes above 0  squares above 3

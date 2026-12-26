@@ -1,0 +1,6 @@
+q = 20.4171, X = 19.9364, J = 0.04543
+BC1: D = 1.1987, mu_app/eta0 closed form 1.036813, from Q 1.036813; E/GQ = 1.000000, Pi/GQ = -0.000000, eps_E = 1.7e-16
+BC3: D = 1.2197, mu_app/eta0 closed form 1.019025, from Q 1.019025; E/GQ = 0.991408, Pi/GQ = -0.008592, eps_E = 3.2e-17
+BC4: D = 1.2406, mu_app/eta0 closed form 1.001784, from Q 1.001784; E/GQ = 1.000000, Pi/GQ = 0.000000, eps_E = 8.1e-17
+BC3 against BC1: (Q-Q1)/Q = 0.017156, E[f-f1]/GQ = 0.008564, residual 1.5e-16
+BC3 against BC4: (Q4-Q)/Q = 0.017211, E[f-f4]/GQ = 0.008619, residual -5.2e-17

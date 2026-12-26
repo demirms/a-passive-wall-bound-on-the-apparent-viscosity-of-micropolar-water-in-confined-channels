@@ -32,7 +32,7 @@ META = {   # group -> (data set, geometry label, size label, T, uncertainty type
     "Tas [2] slit H 53": ("Tas *et al.* [2]", "slit, $H$", "53", "21.5-22", "A"),
     "Tas [2] slit H 102-161": ("Tas *et al.* [2]", "slit, $H$", "102-161", "21.5-22", "A"),
     "Tas [2] 0.1 M NaCl slit H 53-161": ("Tas *et al.* [2], 0.1 M NaCl", "slit, $H$", "53-161", "21.5-22", "A"),
-    "Li [6] plate H 25-415": ("Li *et al.* [6]", "plate, $H$", "25-415", "26.1", "B"),
+    "Li [6] plate H 25-415": ("Li *et al.* [6]", "plate, $H$", "25-415", "26.1", "A, B"),
     "Kazoe [4] plate H 234": ("Kazoe *et al.* [4]", "plate, $H$", "234", "n.s.", "A"),
     "Kazoe [4] plate H 417-745": ("Kazoe *et al.* [4]", "plate, $H$", "417-745", "n.s.", "A"),
     "Kazoe [5] square Dh 73": ("Kazoe *et al.* [5]", "square, $D_h$", "73", "n.s.", "B"),
@@ -43,7 +43,7 @@ META = {   # group -> (data set, geometry label, size label, T, uncertainty type
     "Kazoe [4] square Dh 394": ("Kazoe *et al.* [4]", "square, $D_h$", "394", "n.s.", "A"),
     "Li [6] square Dh 491": ("Li *et al.* [6]", "square, $D_h$", "491", "26.1", "B"),
     "Kazoe [4] square Dh 760-1691": ("Kazoe *et al.* [4]", "square, $D_h$", "760-1691", "n.s.", "A"),
-    "Li [6] square Dh 838-1530": ("Li *et al.* [6]", "square, $D_h$", "838-1530", "26.1", "B"),
+    "Li [6] square Dh 838-1530": ("Li *et al.* [6]", "square, $D_h$", "838-1530", "26.1", "A, B"),
 }
 CL = {"PD": "PD", "CF": "CF", "FP": "FP"}
 groups = []

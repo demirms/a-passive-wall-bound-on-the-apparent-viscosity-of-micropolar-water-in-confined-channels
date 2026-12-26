@@ -96,12 +96,12 @@ Test-retest against the earlier digitization (veri_tablosu.csv, same figures, in
   Li sq3 R036                  new   1.901  old   1.888  diff +0.013
   Li sq4 R037                  new   1.132  old   1.120  diff +0.012
   Li sq5 R038                  new   0.865  old   0.855  diff +0.010
-  Li sq6 R039                  new   0.956  old   0.976  diff -0.020
+  Li sq6 R039                  new   0.956  old   0.969  diff -0.013
   Li pl1 R040                  new   1.118  old   1.117  diff +0.001
   Li pl2 R041                  new   1.038  old   1.043  diff -0.005
   Li pl3 R042                  new   0.963  old   0.970  diff -0.007
   Li pl4 R043                  new   0.957  old   0.963  diff -0.006
-  Li pl5 R044                  new   0.940  old   0.938  diff +0.002
+  Li pl5 R044                  new   0.940  old   0.952  diff -0.012
   Tas (rank-matched) rank1     new   1.033  old   1.034  diff -0.001
   Tas (rank-matched) rank2     new   1.056  old   1.058  diff -0.002
   Tas (rank-matched) rank3     new   1.059  old   1.060  diff -0.001
@@ -118,7 +118,7 @@ Test-retest against the earlier digitization (veri_tablosu.csv, same figures, in
   Kazoe 2023 circ2 R085        new   2.495  old   2.487  diff +0.008
   Kazoe 2023 circ3 R086        new   1.213  old   1.210  diff +0.003
   Kazoe 2023 circ4 R087        new   1.152  old   1.134  diff +0.018
-  test-retest (n=27): mean|diff| = 0.0051, RMS = 0.0074, max|diff| = 0.0199
+  test-retest (n=27): mean|diff| = 0.0052, RMS = 0.0071, max|diff| = 0.0182
 
 ====================================================================================================
 Comparison with the measured enhancements and the bound (water rows of the paper's data table)
@@ -140,5 +140,5 @@ water rows whose measured enhancement (ratio - 1) is not larger than the largest
 stated measurement uncertainty of the water rows (eta_ratio_unc, authors' error bars or read-off floor): median 0.057, 10th percentile 0.015, n = 89; mean re-reading deviation / median stated uncertainty = 0.145
   largest measured ratios: R081 5.549; R080 4.736; R072 3.600
 
-veri_tablosu.csv sha256 before 968db84d0f2e9e1b..., after 968db84d0f2e9e1b...: UNCHANGED
+veri_tablosu.csv sha256 before 8fb365c9ac56f118..., after 8fb365c9ac56f118...: UNCHANGED
 main pairs: 25 from 6 sources (Churaev_1984, Haneveld_2008, Kazoe_2022, Kazoe_2023, Li_2012, Tas_2004); flagged pairs: 3

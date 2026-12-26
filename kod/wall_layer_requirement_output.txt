@@ -1,0 +1,83 @@
+Checks
+  m = 1: tube 1.000000000000, square 1.000000000000 (must be 1)
+  square, d/a = 0.1, m = 5: 1.886880; refined mesh 1.886636; relative change 1.3e-04
+  square, d/a = 0.1, m = 1e8: 2.442105; core-only law (1 - 2d/a)^-4 = 2.441406
+  Churaev layer: R = 50 nm, h0 = 8 nm: closure C returns h0 = 8.0000 nm from x = 1.4172 (their Eq. (6)); with closure F the same layer would give x = 2.0086
+
+Table A. Smallest layer thickness d (nm), immobile layer (m -> infinity). size: R (tube) or side a = D_h (square).
+eta_c = eta0: Newtonian two-layer estimate; eta_c = 1.243, 1.185 eta0: necessary condition from the bound (299 K, 284 K).
+low = same with the measured value reduced by its uncertainty.
+id   | source       | section | size | x     | unc   | closure | d(eta0) | d(eta0),low | d(299K) | d(299K),low | d(284K)
+R003 | Churaev_1970 | tube    |  41.25 | 1.339 | 0.015 | C* |   5.60 |   5.40 |   1.51 |   1.28 |   2.45
+R003 | Churaev_1970 | tube    |  41.25 | 1.339 | 0.015 | F  |   2.90 |   2.80 |   0.76 |   0.65 |   1.24
+R001 | Churaev_1970 | tube    |  53.03 | 1.407 | 0.015 | C* |   8.32 |   8.08 |   3.19 |   2.92 |   4.37
+R001 | Churaev_1970 | tube    |  53.03 | 1.407 | 0.015 | F  |   4.34 |   4.21 |   1.62 |   1.48 |   2.23
+R002 | Churaev_1970 | tube    |  59.76 | 1.361 | 0.015 | C* |   8.54 |   8.25 |   2.65 |   2.34 |   4.00
+R002 | Churaev_1970 | tube    |  59.76 | 1.361 | 0.015 | F  |   4.43 |   4.28 |   1.34 |   1.18 |   2.04
+R080 | Kazoe_2023   | square  |  73.00 | 4.736 | 0.523 | F* |  11.76 |  11.02 |  10.38 |   9.60 |  10.69
+R081 | Kazoe_2023   | square  | 119.00 | 5.549 | 0.492 | F* |  20.73 |  19.82 |  18.57 |  17.61 |  19.05
+R072 | Kazoe_2022   | square  | 190.00 | 3.600 | 0.606 | F* |  26.03 |  22.78 |  22.18 |  18.75 |  23.05
+R034 | Li_2012      | square  | 200.00 | 2.471 | 0.205 | F* |  20.24 |  18.50 |  15.79 |  13.94 |  16.79
+R034 | Li_2012      | square  | 200.00 | 2.471 | 0.205 | C  |  36.38 |  33.57 |  29.08 |  25.94 |  30.76
+R035 | Li_2012      | square  | 393.00 | 1.763 | 0.171 | F* |  25.97 |  21.56 |  16.45 |  11.79 |  18.59
+R035 | Li_2012      | square  | 393.00 | 1.763 | 0.171 | C  |  48.51 |  40.75 |  31.51 |  22.87 |  35.41
+R073 | Kazoe_2022   | square  | 394.00 | 2.804 | 0.213 | F* |  44.76 |  41.72 |  36.26 |  33.05 |  38.17
+R036 | Li_2012      | square  | 491.00 | 1.888 | 0.144 | F* |  36.06 |  31.87 |  24.37 |  19.94 |  27.00
+R036 | Li_2012      | square  | 491.00 | 1.888 | 0.144 | C  |  66.83 |  59.60 |  46.31 |  38.25 |  51.02
+
+Table B. Layer viscosity multiplier m needed at a given thickness d (core eta0; "-" = not reachable at any m).
+id   | size | x | closure | d=2 | d=5 | d=8 | d=10 | d=15 | d=20 | d=24 | d=30 | d=50 | d=80
+R003 |  41.25 | 1.339 | C | - | - | 9.16 | 6.76 | 6.04 | 7.28 | 9.69 | 19.9 |  | 
+R003 |  41.25 | 1.339 | F | - | 2.68 | 1.78 | 1.61 | 1.43 | 1.37 | 1.35 | 1.34 |  | 
+R001 |  53.03 | 1.407 | C | - | - | - | 16.4 | 7.28 | 6.78 | 7.39 | 9.79 | 433 | 
+R001 |  53.03 | 1.407 | F | - | 8.65 | 2.52 | 2.04 | 1.65 | 1.52 | 1.47 | 1.43 | 1.41 | 
+R002 |  59.76 | 1.361 | C | - | - | - | 18.1 | 7.03 | 6.22 | 6.46 | 7.77 | 52.9 | 
+R002 |  59.76 | 1.361 | F | - | 9.93 | 2.54 | 2.04 | 1.63 | 1.49 | 1.44 | 1.39 | 1.36 | 
+R080 |  73.00 | 4.736 | F | - | - | - | - | 9.84 | 5.69 | 5.01 | 4.75 |  | 
+R081 | 119.00 | 5.549 | F | - | - | - | - | - | - | 16.6 | 7.91 | 5.57 | 
+R072 | 190.00 | 3.600 | F | - | - | - | - | - | - | - | 13.6 | 4.2 | 3.61
+R034 | 200.00 | 2.471 | F | - | - | - | - | - | - | 9.58 | 4.7 | 2.76 | 2.48
+R034 | 200.00 | 2.471 | C | - | - | - | - | - | - | - | - | 24.5 | 68.5
+R035 | 393.00 | 1.763 | F | - | - | - | - | - | - | - | 9.55 | 2.71 | 1.99
+R035 | 393.00 | 1.763 | C | - | - | - | - | - | - | - | - | 111 | 11.7
+R073 | 394.00 | 2.804 | F | - | - | - | - | - | - | - | - | 15.1 | 3.82
+R036 | 491.00 | 1.888 | F | - | - | - | - | - | - | - | - | 4.78 | 2.48
+R036 | 491.00 | 1.888 | C | - | - | - | - | - | - | - | - | - | 23.7
+
+Table C. Layer thickness d (nm) needed at a given multiplier m (core eta0; "-" = not reachable).
+id   | size | x | closure | m=2 | m=3 | m=4.55 | m=10 | m=30 | m=100 | m=inf
+R003 |  41.25 | 1.339 | C | - | - | - | 7.7 | 6.1 | 5.7 | 5.6
+R003 |  41.25 | 1.339 | F | 6.7 | 4.6 | 3.9 | 3.3 | 3.0 | 2.9 | 2.9
+R001 |  53.03 | 1.407 | C | - | - | - | 11.7 | 9.1 | 8.5 | 8.3
+R001 |  53.03 | 1.407 | F | 10.3 | 7.0 | 5.8 | 4.9 | 4.5 | 4.4 | 4.3
+R002 |  59.76 | 1.361 | C | - | - | - | 11.8 | 9.3 | 8.8 | 8.5
+R002 |  59.76 | 1.361 | F | 10.3 | 7.1 | 5.9 | 5.0 | 4.6 | 4.5 | 4.4
+R080 |  73.00 | 4.736 | F | - | - | - | 14.9 | 12.6 | 12.0 | 11.8
+R081 | 119.00 | 5.549 | F | - | - | - | 27.1 | 22.4 | 21.2 | 20.7
+R072 | 190.00 | 3.600 | F | - | - | 45.8 | 31.8 | 27.7 | 26.5 | 26.0
+R034 | 200.00 | 2.471 | F | - | 43.4 | 30.5 | 23.8 | 21.3 | 20.5 | 20.2
+R034 | 200.00 | 2.471 | C | - | - | - | - | 44.9 | 38.2 | 36.4
+R035 | 393.00 | 1.763 | F | 79.0 | 45.8 | 36.2 | 29.8 | 27.1 | 26.3 | 26.0
+R035 | 393.00 | 1.763 | C | - | - | - | - | 54.9 | 50.2 | 48.5
+R073 | 394.00 | 2.804 | F | - | 113.0 | 70.2 | 53.3 | 47.2 | 45.5 | 44.8
+R036 | 491.00 | 1.888 | F | 126.3 | 65.5 | 51.0 | 41.6 | 37.7 | 36.5 | 36.1
+R036 | 491.00 | 1.888 | C | - | - | - | - | 76.5 | 69.3 | 66.8
+
+Layer of Li et al. [6] (24 nm, 3.95 mPa s, bulk 0.868 mPa s, m = 4.55; fitted there with an area-averaged viscosity, Eq. (4)).
+  R034 D_h =  200.0 nm: measured 2.471; area average 2.500; two-layer flow-rate ratio 2.071
+  R035 D_h =  393.0 nm: measured 1.763; area average 1.814; two-layer flow-rate ratio 1.461
+  R036 D_h =  491.0 nm: measured 1.888; area average 1.660; two-layer flow-rate ratio 1.355
+  R037 D_h =  838.0 nm: measured 1.120; area average 1.395; two-layer flow-rate ratio 1.196
+  R080 D_h =   73.0 nm: measured 4.736; area average 4.134; two-layer flow-rate ratio 4.330
+  R081 D_h =  119.0 nm: measured 5.549; area average 3.287; two-layer flow-rate ratio 3.114
+  R072 D_h =  190.0 nm: measured 3.600; area average 2.567; two-layer flow-rate ratio 2.146
+  R073 D_h =  394.0 nm: measured 2.804; area average 1.812; two-layer flow-rate ratio 1.460
+
+Ranges (nm)
+  tubes 41-60 nm, closure C: immobile layer 5.6-8.5; necessary with core at 299 K 1.5-3.2, 284 K 2.4-4.4
+  tubes 41-60 nm, closure F: immobile layer 2.9-4.4; necessary with core at 299 K 0.8-1.6, 284 K 1.2-2.2
+  squares 73-491 nm, closure F: immobile layer 11.8-44.8; necessary with core at 299 K 10.4-36.3 (low values 9.6-33.1), 284 K 10.7-38.2
+  fraction of the half-width a/2 (299 K, necessary): 8-31 %
+  local viscosity: mu + kappa must reach at least the measured ratio somewhere, squares 1.76-5.55 eta0
+  if eta_r/eta0(x) nowhere exceeds 0.243, local eta0 must reach at least 1.42-4.46 times the bulk value somewhere
+  wall power needed with constant coefficients, Pi/(G Q) >= mu_app/mu_app(BC1) - 1: squares 0.75-4.41 (predictions of Table 3)

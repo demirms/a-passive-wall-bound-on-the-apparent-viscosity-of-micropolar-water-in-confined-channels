@@ -1,0 +1,165 @@
+ELECTROVISCOUS ESTIMATE (assumed zeta, lambda_D, ions, surface conductance)
+T = 298.15 K, eta = 0.890 mPa s, eps_r = 78.4, kT/e = 25.693 mV
+D (1e-9 m2/s): {'H': 9.31, 'HCO3': 1.185, 'K': 1.957, 'Na': 1.334, 'Cl': 2.032}
+ionic strength (mol/L) for lambda_D = {0.96: '1.00e-01', 3: '1.03e-02', 100: '9.24e-06', 200: '2.31e-06', 300: '1.03e-06'}
+consistency: H+/HCO3- at lambda_D = 200 nm gives conductivity 0.91 uS/cm, pH 5.64 (Ref. [2] states 0.7 uS/cm, pH 5.8, 0.2 um)
+
+(A) Debye-Hueckel limit: relative difference of (ratio-1), numerical against closed form
+  zeta = 0.1 mV H+/HCO3-: max |difference| = 0.298 %
+  zeta = 0.1 mV K+/Cl-: max |difference| = 0.006 %
+  zeta = 1.0 mV H+/HCO3-: max |difference| = 2.918 %
+  zeta = 1.0 mV K+/Cl-: max |difference| = 0.045 %
+  (the 1 mV difference for H+/HCO3- is the first-order term of exp(y) with unequal mobilities, (D+ - D-)/(D+ + D-) e zeta/kT = 3.0 %)
+  zeta = 5 mV (K+/Cl-): 0.39 %  (nonlinear effect)
+  zeta = 10 mV (K+/Cl-): 2.08 %  (nonlinear effect)
+  zeta = 25 mV (K+/Cl-): 12.41 %  (nonlinear effect)
+
+(B) Grid refinement (N = 150, 300, 600, 1200) and independent solve_bvp check
+  slit K=2 zeta=100: 0.285171 0.285184 0.285201 0.285207 | order 1.39 | N=300 error 0.008 % | solve_bvp 0.285208 (status 1)
+  tube K=0.25 zeta=150: 0.132114 0.132128 0.132132 0.132133 | order 2.00 | N=300 error 0.003 % | solve_bvp 0.132133 (status 1)
+  tube K=2 zeta=200: 0.198938 0.198965 0.198972 0.198974 | order 1.84 | N=300 error 0.004 % | solve_bvp 0.198987 (status 1)
+  tube K=60 zeta=200: 0.010098 0.010099 0.010100 0.010100 | order 1.72 | N=300 error 0.006 % | solve_bvp 0.010100 (status 1)
+  slit K=40 zeta=100: 0.005934 0.005934 0.005934 0.005934 | order 1.67 | N=300 error 0.001 % | solve_bvp 0.005934 (status 0)
+
+(C) Largest ratio over K = a/lambda_D and |zeta| = 25-200 mV without surface conductance (size-independent)
+  slit H+/HCO3- : max 1.072 at a/lambda_D = 0.51 (size/lambda_D = 1.02), |zeta| = 188 mV
+        max over K at |zeta| = 25: 1.013, 50: 1.034, 75: 1.053, 100: 1.064, 150: 1.072, 200: 1.072
+  slit K+/Cl-   : max 1.328 at a/lambda_D = 0.35 (size/lambda_D = 0.69), |zeta| = 200 mV
+        max over K at |zeta| = 25: 1.046, 50: 1.143, 75: 1.233, 100: 1.292, 150: 1.326, 200: 1.328
+  slit Na+/Cl-  : max 1.469 at a/lambda_D = 0.35 (size/lambda_D = 0.69), |zeta| = 200 mV
+        max over K at |zeta| = 25: 1.061, 50: 1.199, 75: 1.332, 100: 1.418, 150: 1.467, 200: 1.469
+  tube H+/HCO3- : max 1.059 at a/lambda_D = 0.75 (size/lambda_D = 1.50), |zeta| = 188 mV
+        max over K at |zeta| = 25: 1.011, 50: 1.030, 75: 1.044, 100: 1.053, 150: 1.059, 200: 1.059
+  tube K+/Cl-   : max 1.264 at a/lambda_D = 0.51 (size/lambda_D = 1.02), |zeta| = 200 mV
+        max over K at |zeta| = 25: 1.042, 50: 1.125, 75: 1.197, 100: 1.239, 150: 1.263, 200: 1.264
+  tube Na+/Cl-  : max 1.376 at a/lambda_D = 0.58 (size/lambda_D = 1.16), |zeta| = 188 mV
+        max over K at |zeta| = 25: 1.055, 50: 1.174, 75: 1.279, 100: 1.342, 150: 1.375, 200: 1.376
+
+(C2) Square solved directly against the tube of equal D_h (K_s = 0; a = D_h/2)
+  shape constant M (quarter section) = 0.14055 (series value 0.14058)
+  H+/HCO3- : square max 1.055 at D_h/lambda_D = 1.26, 200 mV; tube max on the same points 1.059; largest |square - tube| 0.0046; grid 35/70 at 200 mV 1.0547/1.0548; square max x bound = 1.311
+  K+/Cl-   : square max 1.246 at D_h/lambda_D = 0.95, 200 mV; tube max on the same points 1.263; largest |square - tube| 0.0217; grid 35/70 at 200 mV 1.2452/1.2455; square max x bound = 1.548
+  Na+/Cl-  : square max 1.349 at D_h/lambda_D = 0.95, 200 mV; tube max on the same points 1.376; largest |square - tube| 0.0318; grid 35/70 at 200 mV 1.3484/1.3488; square max x bound = 1.677
+
+(D) Data sets: estimated ratio over |zeta| = 25-200 mV and the stated lambda_D range
+    size = tube radius R, slit height H or square D_h; square -> tube of equal D_h.
+    "exceeds": lowest measured value of the group > 1.243 x largest estimate of the group (rough product, not a theorem)
+
+  Churaev [1] tube R 41-60, ~20 C: measured 1.339-1.407 (unc. 0.015), n = 3; ratio needed to bring the measured values to the bound 1.077-1.132
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +1.5) | Ks=1e-09: 1.000-1.044 -> 1.298 exceeds (margin/unc +2.7) | Ks=1e-08: 1.000-1.014 -> 1.260 exceeds (margin/unc +5.3)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +1.5) | Ks=1e-09: 1.000-1.050 -> 1.305 exceeds (margin/unc +2.3) | Ks=1e-08: 1.000-1.030 -> 1.280 exceeds (margin/unc +3.9)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.001-1.264 -> 1.571 NOT all (margin/unc -15.5) | Ks=1e-09: 1.000-1.106 -> 1.374 NOT all (margin/unc -2.4) | Ks=1e-08: 1.000-1.017 -> 1.264 exceeds (margin/unc +5.0)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.001-1.264 -> 1.571 NOT all (margin/unc -15.5) | Ks=1e-09: 1.000-1.162 -> 1.444 NOT all (margin/unc -7.0) | Ks=1e-08: 1.000-1.065 -> 1.324 exceeds (margin/unc +1.0)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.376 -> 1.710 NOT all (margin/unc -24.7) | Ks=1e-09: 1.000-1.201 -> 1.493 NOT all (margin/unc -10.3) | Ks=1e-08: 1.000-1.073 -> 1.334 exceeds (margin/unc +0.3)
+
+  Churaev [1] tube R 48, 19-54 C: measured 1.310-1.478 (unc. 0.015), n = 9; ratio needed to bring the measured values to the bound 1.054-1.189
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.058 -> 1.315 NOT all (margin/unc -0.4) | Ks=1e-09: 1.000-1.043 -> 1.297 exceeds (margin/unc +0.9) | Ks=1e-08: 1.000-1.013 -> 1.259 exceeds (margin/unc +3.4)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 NOT all (margin/unc -0.4) | Ks=1e-09: 1.000-1.049 -> 1.304 exceeds (margin/unc +0.4) | Ks=1e-08: 1.000-1.028 -> 1.278 exceeds (margin/unc +2.1)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.001-1.264 -> 1.571 NOT all (margin/unc -17.4) | Ks=1e-09: 1.000-1.104 -> 1.372 NOT all (margin/unc -4.1) | Ks=1e-08: 1.000-1.016 -> 1.263 exceeds (margin/unc +3.1)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.001-1.264 -> 1.571 NOT all (margin/unc -17.4) | Ks=1e-09: 1.000-1.155 -> 1.436 NOT all (margin/unc -8.4) | Ks=1e-08: 1.000-1.059 -> 1.317 NOT all (margin/unc -0.5)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.376 -> 1.710 NOT all (margin/unc -26.7) | Ks=1e-09: 1.000-1.192 -> 1.482 NOT all (margin/unc -11.5) | Ks=1e-08: 1.000-1.067 -> 1.326 NOT all (margin/unc -1.1)
+
+  Churaev [1] tube R 181-255: measured 1.101-1.192 (unc. 0.015), n = 5; ratio needed to bring the measured values to the bound 0.886-0.959
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.002-1.059 -> 1.316 NOT all (margin/unc -14.3) | Ks=1e-09: 1.000-1.038 -> 1.291 NOT all (margin/unc -12.6) | Ks=1e-08: 1.000-1.012 -> 1.258 NOT all (margin/unc -10.5)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 NOT all (margin/unc -14.3) | Ks=1e-09: 1.000-1.038 -> 1.291 NOT all (margin/unc -12.6) | Ks=1e-08: 1.000-1.015 -> 1.262 NOT all (margin/unc -10.7)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.009-1.264 -> 1.571 NOT all (margin/unc -31.3) | Ks=1e-09: 1.000-1.091 -> 1.356 NOT all (margin/unc -17.0) | Ks=1e-08: 1.000-1.015 -> 1.262 NOT all (margin/unc -10.7)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.264 -> 1.571 NOT all (margin/unc -31.3) | Ks=1e-09: 1.000-1.096 -> 1.362 NOT all (margin/unc -17.4) | Ks=1e-08: 1.000-1.025 -> 1.274 NOT all (margin/unc -11.5)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.000-1.376 -> 1.710 NOT all (margin/unc -40.6) | Ks=1e-09: 1.000-1.113 -> 1.383 NOT all (margin/unc -18.8) | Ks=1e-08: 1.000-1.027 -> 1.277 NOT all (margin/unc -11.7)
+
+  Haneveld [3] slit H 10.5: measured 1.320 (unc. 0.110), n = 1; ratio needed to bring the measured values to the bound 1.062-1.062
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.028 -> 1.278 exceeds (margin/unc +0.4) | Ks=1e-09: 1.000-1.020 -> 1.267 exceeds (margin/unc +0.5) | Ks=1e-08: 1.000-1.005 -> 1.250 exceeds (margin/unc +0.6)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.072 -> 1.332 NOT all (margin/unc -0.1) | Ks=1e-09: 1.000-1.070 -> 1.329 NOT all (margin/unc -0.1) | Ks=1e-08: 1.000-1.056 -> 1.313 exceeds (margin/unc +0.1)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.000-1.132 -> 1.407 NOT all (margin/unc -0.8) | Ks=1e-09: 1.000-1.044 -> 1.298 exceeds (margin/unc +0.2) | Ks=1e-08: 1.000-1.006 -> 1.251 exceeds (margin/unc +0.6)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.327 -> 1.649 NOT all (margin/unc -3.0) | Ks=1e-09: 1.000-1.280 -> 1.591 NOT all (margin/unc -2.5) | Ks=1e-08: 1.000-1.164 -> 1.447 NOT all (margin/unc -1.2)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.000-1.469 -> 1.826 NOT all (margin/unc -4.6) | Ks=1e-09: 1.000-1.376 -> 1.711 NOT all (margin/unc -3.6) | Ks=1e-08: 1.000-1.198 -> 1.489 NOT all (margin/unc -1.5)
+
+  Tas [2] slit H 53: measured 1.190-1.265 (unc. 0.110), n = 4; ratio needed to bring the measured values to the bound 0.957-1.018
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.070 -> 1.330 NOT all (margin/unc -1.3) | Ks=1e-09: 1.000-1.053 -> 1.309 NOT all (margin/unc -1.1) | Ks=1e-08: 1.000-1.017 -> 1.264 NOT all (margin/unc -0.7)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.072 -> 1.333 NOT all (margin/unc -1.3) | Ks=1e-09: 1.000-1.062 -> 1.320 NOT all (margin/unc -1.2) | Ks=1e-08: 1.000-1.037 -> 1.289 NOT all (margin/unc -0.9)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.001-1.323 -> 1.644 NOT all (margin/unc -4.1) | Ks=1e-09: 1.000-1.130 -> 1.405 NOT all (margin/unc -2.0) | Ks=1e-08: 1.000-1.020 -> 1.268 NOT all (margin/unc -0.7)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.001-1.328 -> 1.650 NOT all (margin/unc -4.2) | Ks=1e-09: 1.000-1.204 -> 1.497 NOT all (margin/unc -2.8) | Ks=1e-08: 1.000-1.081 -> 1.344 NOT all (margin/unc -1.4)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.469 -> 1.826 NOT all (margin/unc -5.8) | Ks=1e-09: 1.000-1.255 -> 1.561 NOT all (margin/unc -3.4) | Ks=1e-08: 1.000-1.092 -> 1.357 NOT all (margin/unc -1.5)
+
+  Tas [2] slit H 53, 0.1 M NaCl: measured 1.003-1.045 (unc. 0.110), n = 3; ratio needed to bring the measured values to the bound 0.807-0.841
+     Na+/Cl-   lambda_D stated  : Ks=0e+00: 1.001-1.023 -> 1.271 NOT all (margin/unc -2.4) | Ks=1e-09: 1.001-1.022 -> 1.271 NOT all (margin/unc -2.4) | Ks=1e-08: 1.001-1.020 -> 1.268 NOT all (margin/unc -2.4)
+
+  Kazoe [4] plate H 234: measured 1.312 (unc. 0.067), n = 1; ratio needed to bring the measured values to the bound 1.056-1.056
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.002-1.072 -> 1.333 NOT all (margin/unc -0.3) | Ks=1e-09: 1.000-1.047 -> 1.302 exceeds (margin/unc +0.1) | Ks=1e-08: 1.000-1.015 -> 1.262 exceeds (margin/unc +0.7)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.072 -> 1.333 NOT all (margin/unc -0.3) | Ks=1e-09: 1.000-1.047 -> 1.302 exceeds (margin/unc +0.1) | Ks=1e-08: 1.000-1.019 -> 1.267 exceeds (margin/unc +0.7)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.010-1.327 -> 1.650 NOT all (margin/unc -5.0) | Ks=1e-09: 1.000-1.114 -> 1.385 NOT all (margin/unc -1.1) | Ks=1e-08: 1.000-1.019 -> 1.266 exceeds (margin/unc +0.7)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.327 -> 1.650 NOT all (margin/unc -5.0) | Ks=1e-09: 1.000-1.120 -> 1.392 NOT all (margin/unc -1.2) | Ks=1e-08: 1.000-1.031 -> 1.281 exceeds (margin/unc +0.5)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.468 -> 1.825 NOT all (margin/unc -7.6) | Ks=1e-09: 1.000-1.141 -> 1.418 NOT all (margin/unc -1.6) | Ks=1e-08: 1.000-1.033 -> 1.284 exceeds (margin/unc +0.4)
+
+  Kazoe [5] square D_h 73: measured 4.736 (unc. 0.523), n = 1; ratio needed to bring the measured values to the bound 3.810-3.810
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.056 -> 1.313 exceeds (margin/unc +6.5) | Ks=1e-09: 1.000-1.042 -> 1.295 exceeds (margin/unc +6.6) | Ks=1e-08: 1.000-1.012 -> 1.259 exceeds (margin/unc +6.7)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +6.5) | Ks=1e-09: 1.000-1.050 -> 1.306 exceeds (margin/unc +6.6) | Ks=1e-08: 1.000-1.031 -> 1.281 exceeds (margin/unc +6.6)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.000-1.258 -> 1.563 exceeds (margin/unc +6.1) | Ks=1e-09: 1.000-1.099 -> 1.366 exceeds (margin/unc +6.4) | Ks=1e-08: 1.000-1.015 -> 1.262 exceeds (margin/unc +6.6)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.264 -> 1.571 exceeds (margin/unc +6.1) | Ks=1e-09: 1.000-1.167 -> 1.450 exceeds (margin/unc +6.3) | Ks=1e-08: 1.000-1.069 -> 1.329 exceeds (margin/unc +6.5)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.376 -> 1.710 exceeds (margin/unc +5.8) | Ks=1e-09: 1.000-1.208 -> 1.501 exceeds (margin/unc +6.2) | Ks=1e-08: 1.000-1.078 -> 1.340 exceeds (margin/unc +6.5)
+
+  Kazoe [5] square D_h 119: measured 5.549 (unc. 0.492), n = 1; ratio needed to bring the measured values to the bound 4.464-4.464
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +8.6) | Ks=1e-09: 1.000-1.044 -> 1.298 exceeds (margin/unc +8.6) | Ks=1e-08: 1.000-1.014 -> 1.260 exceeds (margin/unc +8.7)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +8.6) | Ks=1e-09: 1.000-1.048 -> 1.302 exceeds (margin/unc +8.6) | Ks=1e-08: 1.000-1.026 -> 1.276 exceeds (margin/unc +8.7)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.001-1.263 -> 1.570 exceeds (margin/unc +8.1) | Ks=1e-09: 1.000-1.106 -> 1.374 exceeds (margin/unc +8.5) | Ks=1e-08: 1.000-1.017 -> 1.264 exceeds (margin/unc +8.7)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.001-1.264 -> 1.571 exceeds (margin/unc +8.1) | Ks=1e-09: 1.000-1.145 -> 1.423 exceeds (margin/unc +8.4) | Ks=1e-08: 1.000-1.052 -> 1.307 exceeds (margin/unc +8.6)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.376 -> 1.710 exceeds (margin/unc +7.8) | Ks=1e-09: 1.000-1.179 -> 1.465 exceeds (margin/unc +8.3) | Ks=1e-08: 1.000-1.058 -> 1.316 exceeds (margin/unc +8.6)
+
+  Kazoe [4] square D_h 190: measured 3.600 (unc. 0.606), n = 1; ratio needed to bring the measured values to the bound 2.896-2.896
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.001-1.059 -> 1.316 exceeds (margin/unc +3.8) | Ks=1e-09: 1.000-1.043 -> 1.297 exceeds (margin/unc +3.8) | Ks=1e-08: 1.000-1.014 -> 1.260 exceeds (margin/unc +3.9)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.001-1.059 -> 1.316 exceeds (margin/unc +3.8) | Ks=1e-09: 1.000-1.044 -> 1.298 exceeds (margin/unc +3.8) | Ks=1e-08: 1.000-1.022 -> 1.270 exceeds (margin/unc +3.8)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.003-1.263 -> 1.571 exceeds (margin/unc +3.4) | Ks=1e-09: 1.000-1.104 -> 1.372 exceeds (margin/unc +3.7) | Ks=1e-08: 1.000-1.017 -> 1.264 exceeds (margin/unc +3.9)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.002-1.263 -> 1.571 exceeds (margin/unc +3.4) | Ks=1e-09: 1.000-1.124 -> 1.397 exceeds (margin/unc +3.6) | Ks=1e-08: 1.000-1.039 -> 1.292 exceeds (margin/unc +3.8)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.002-1.376 -> 1.710 exceeds (margin/unc +3.1) | Ks=1e-09: 1.000-1.148 -> 1.427 exceeds (margin/unc +3.6) | Ks=1e-08: 1.000-1.042 -> 1.295 exceeds (margin/unc +3.8)
+
+  Li [6] square D_h 200: measured 2.471 (unc. 0.205), n = 1; ratio needed to bring the measured values to the bound 1.988-1.988
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.001-1.059 -> 1.316 exceeds (margin/unc +5.6) | Ks=1e-09: 1.000-1.043 -> 1.297 exceeds (margin/unc +5.7) | Ks=1e-08: 1.000-1.014 -> 1.260 exceeds (margin/unc +5.9)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.001-1.059 -> 1.316 exceeds (margin/unc +5.6) | Ks=1e-09: 1.000-1.044 -> 1.297 exceeds (margin/unc +5.7) | Ks=1e-08: 1.000-1.021 -> 1.269 exceeds (margin/unc +5.9)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.003-1.264 -> 1.571 exceeds (margin/unc +4.4) | Ks=1e-09: 1.000-1.103 -> 1.371 exceeds (margin/unc +5.4) | Ks=1e-08: 1.000-1.017 -> 1.264 exceeds (margin/unc +5.9)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.002-1.264 -> 1.571 exceeds (margin/unc +4.4) | Ks=1e-09: 1.000-1.122 -> 1.395 exceeds (margin/unc +5.3) | Ks=1e-08: 1.000-1.038 -> 1.290 exceeds (margin/unc +5.8)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.002-1.376 -> 1.710 exceeds (margin/unc +3.7) | Ks=1e-09: 1.000-1.145 -> 1.424 exceeds (margin/unc +5.1) | Ks=1e-08: 1.000-1.041 -> 1.294 exceeds (margin/unc +5.7)
+
+  Li [6] square D_h 393: measured 1.763 (unc. 0.171), n = 1; ratio needed to bring the measured values to the bound 1.418-1.418
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.002-1.059 -> 1.316 exceeds (margin/unc +2.6) | Ks=1e-09: 1.000-1.037 -> 1.289 exceeds (margin/unc +2.8) | Ks=1e-08: 1.000-1.012 -> 1.258 exceeds (margin/unc +3.0)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +2.6) | Ks=1e-09: 1.000-1.037 -> 1.289 exceeds (margin/unc +2.8) | Ks=1e-08: 1.000-1.015 -> 1.261 exceeds (margin/unc +2.9)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.010-1.263 -> 1.570 exceeds (margin/unc +1.1) | Ks=1e-09: 1.000-1.088 -> 1.353 exceeds (margin/unc +2.4) | Ks=1e-08: 1.000-1.015 -> 1.261 exceeds (margin/unc +2.9)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.263 -> 1.570 exceeds (margin/unc +1.1) | Ks=1e-09: 1.000-1.093 -> 1.358 exceeds (margin/unc +2.4) | Ks=1e-08: 1.000-1.024 -> 1.272 exceeds (margin/unc +2.9)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.374 -> 1.708 exceeds (margin/unc +0.3) | Ks=1e-09: 1.000-1.108 -> 1.377 exceeds (margin/unc +2.3) | Ks=1e-08: 1.000-1.025 -> 1.274 exceeds (margin/unc +2.9)
+
+  Kazoe [4] square D_h 394: measured 2.804 (unc. 0.213), n = 1; ratio needed to bring the measured values to the bound 2.256-2.256
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.002-1.059 -> 1.316 exceeds (margin/unc +7.0) | Ks=1e-09: 1.000-1.037 -> 1.289 exceeds (margin/unc +7.1) | Ks=1e-08: 1.000-1.012 -> 1.258 exceeds (margin/unc +7.3)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.059 -> 1.316 exceeds (margin/unc +7.0) | Ks=1e-09: 1.000-1.037 -> 1.289 exceeds (margin/unc +7.1) | Ks=1e-08: 1.000-1.015 -> 1.261 exceeds (margin/unc +7.2)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.010-1.263 -> 1.570 exceeds (margin/unc +5.8) | Ks=1e-09: 1.000-1.088 -> 1.353 exceeds (margin/unc +6.8) | Ks=1e-08: 1.000-1.015 -> 1.261 exceeds (margin/unc +7.2)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.263 -> 1.570 exceeds (margin/unc +5.8) | Ks=1e-09: 1.000-1.093 -> 1.358 exceeds (margin/unc +6.8) | Ks=1e-08: 1.000-1.024 -> 1.272 exceeds (margin/unc +7.2)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.001-1.374 -> 1.708 exceeds (margin/unc +5.1) | Ks=1e-09: 1.000-1.108 -> 1.377 exceeds (margin/unc +6.7) | Ks=1e-08: 1.000-1.025 -> 1.274 exceeds (margin/unc +7.2)
+
+  Li [6] square D_h 491: measured 1.888 (unc. 0.144), n = 1; ratio needed to bring the measured values to the bound 1.519-1.519
+     H+/HCO3-  lambda_D 100-300 : Ks=0e+00: 1.004-1.058 -> 1.316 exceeds (margin/unc +4.0) | Ks=1e-09: 1.000-1.035 -> 1.287 exceeds (margin/unc +4.2) | Ks=1e-08: 1.000-1.011 -> 1.257 exceeds (margin/unc +4.4)
+     H+/HCO3-  lambda_D 3-300   : Ks=0e+00: 1.000-1.058 -> 1.316 exceeds (margin/unc +4.0) | Ks=1e-09: 1.000-1.035 -> 1.287 exceeds (margin/unc +4.2) | Ks=1e-08: 1.000-1.013 -> 1.259 exceeds (margin/unc +4.4)
+     K+/Cl-    lambda_D 100-300 : Ks=0e+00: 1.015-1.264 -> 1.571 exceeds (margin/unc +2.2) | Ks=1e-09: 1.000-1.082 -> 1.345 exceeds (margin/unc +3.8) | Ks=1e-08: 1.000-1.014 -> 1.260 exceeds (margin/unc +4.4)
+     K+/Cl-    lambda_D 3-300   : Ks=0e+00: 1.000-1.264 -> 1.571 exceeds (margin/unc +2.2) | Ks=1e-09: 1.000-1.084 -> 1.348 exceeds (margin/unc +3.8) | Ks=1e-08: 1.000-1.020 -> 1.268 exceeds (margin/unc +4.3)
+     Na+/Cl-   lambda_D 3-300   : Ks=0e+00: 1.000-1.376 -> 1.710 exceeds (margin/unc +1.2) | Ks=1e-09: 1.000-1.097 -> 1.364 exceeds (margin/unc +3.6) | Ks=1e-08: 1.000-1.021 -> 1.270 exceeds (margin/unc +4.3)
+
+  Kazoe [4] square D_h 190, 10 mM KCl: measured 3.443 (unc. 0.572), n = 1; ratio needed to bring the measured values to the bound 2.770-2.770
+     K+/Cl-    lambda_D stated  : Ks=0e+00: 1.002-1.026 -> 1.275 exceeds (margin/unc +3.8) | Ks=1e-09: 1.001-1.024 -> 1.273 exceeds (margin/unc +3.8) | Ks=1e-08: 1.001-1.018 -> 1.265 exceeds (margin/unc +3.8)
+
+(E) Tube R = 41-60 nm: |zeta| dependence of the largest ratio (K_s = 0)
+  H+/HCO3-  lambda_D 100-300: 25 mV 1.002, 50 mV 1.007, 75 mV 1.014, 100 mV 1.025, 125 mV 1.038, 150 mV 1.049, 175 mV 1.056, 200 mV 1.059
+  H+/HCO3-  lambda_D 3-300: 25 mV 1.011, 50 mV 1.030, 75 mV 1.044, 100 mV 1.053, 125 mV 1.057, 150 mV 1.058, 175 mV 1.059, 200 mV 1.059
+  K+/Cl-    lambda_D 100-300: 25 mV 1.009, 50 mV 1.031, 75 mV 1.067, 100 mV 1.120, 125 mV 1.178, 150 mV 1.228, 175 mV 1.258, 200 mV 1.264
+  K+/Cl-    lambda_D 3-300: 25 mV 1.042, 50 mV 1.125, 75 mV 1.196, 100 mV 1.239, 125 mV 1.258, 150 mV 1.263, 175 mV 1.264, 200 mV 1.264
+  point by point, lambda_D 3-300 nm, |zeta| 25-200 mV, K_s = 0:
+    R 41.25: measured 1.339; H+/HCO3- 1.059 (x bound 1.316); K+/Cl- 1.264 (x bound 1.571)
+    R 59.76: measured 1.361; H+/HCO3- 1.059 (x bound 1.316); K+/Cl- 1.264 (x bound 1.571)
+    R 53.03: measured 1.407; H+/HCO3- 1.059 (x bound 1.316); K+/Cl- 1.264 (x bound 1.571)
+
+(F) Salt against pure water in the same channels (from the sources)
+  Kazoe [4], square 190 nm, fluid resistance pure/10 mM KCl = 1.045 +- 0.035 (Table 1 of [4])
+  Tas [2], slit 53 nm, mean demineralized 1.225 / mean 0.1 M NaCl 1.029 = 1.191 (read from Fig. 4 of [2]; stated error 0.11)
+
+(G) Temperature at fixed zeta and ionic strength, tube R = 48 nm, D ~ T/eta (assumption), K+/Cl- and H+/HCO3-
+  25.0 C H+/HCO3- : largest ratio 1.059
+  25.0 C K+/Cl-   : largest ratio 1.263
+  68.9 C H+/HCO3- : largest ratio 1.055
+  68.9 C K+/Cl-   : largest ratio 1.248
+
+runtime 35.6 s

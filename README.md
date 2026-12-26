@@ -8,6 +8,10 @@ Code and data behind the paper *A passive-wall bound on the apparent viscosity o
 |---|---|
 | `kod/` | Python scripts that compute every number, table and figure of the paper, the solver modules they share, the parameter files (`kod/params/`), the saved screen output of each script (`*_output.txt`) and the distributed data table (`kod/data/water_viscosity_data_public.csv`, 142 rows, with `kod/data/README_data.md`). `kod/README.md` lists which script produces which figure, table and number, with parameters, meshes and tolerances. |
 
+## Use of artificial intelligence
+
+All Python scripts in this repository were written with an artificial-intelligence tool: Claude Opus 5.5 (Anthropic) for the original work and Claude Opus 5.6 (Anthropic) for the scripts added in the revised version. `kod/README.md` lists the computational checks of the key results with the script and the outcome of each check.
+
 ## Reproducing the results
 
 ```
